@@ -1,0 +1,8 @@
+{
+  "uuid": "monitor-dimmer@exp2Tapavicki",
+  "name": "Monitor Dimmer",
+  "description": "Blank individual monitors with a black overlay, toggled from a keyboard shortcut (or a mouse button mapped to one). Useful for multi-monitor setups when you want to turn off one screen without changing your display layout.",
+  "version": 1,
+  "shell-version": ["49", "50"],
+  "url": "https://github.com/exp2Tapavicki/monitor-dimmer"
+}
