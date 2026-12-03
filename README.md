@@ -15,15 +15,15 @@ You control it with a tiny script. Bind the script to a **keyboard shortcut** an
 ## Install
 
 ```bash
-git clone https://github.com/exp2Tapavicki/monitor-dimmer.git
-cd monitor-dimmer
+git clone https://github.com/exp2Tapavicki/monitor_dimmer.git
+cd monitor_dimmer
 ./install.sh
 ```
 
 Log out and back in, then enable it:
 
 ```bash
-gnome-extensions enable monitor-dimmer@exp2Tapavicki
+gnome-extensions enable monitor_dimmer@exp2Tapavicki
 ```
 
 ## Find your monitor names
@@ -59,7 +59,7 @@ Running the script by hand gets old fast. Give each monitor its own shortcut.
 1. Open **Settings → Keyboard → View and Customize Shortcuts → Custom Shortcuts**.
 2. Click **Add Shortcut** (or **+**).
 3. Name: `Dim DP-2`
-   Command: `/full/path/to/monitor-dimmer/dim_monitor.sh DP-2` (use the **full path**)
+   Command: `/full/path/to/monitor_dimmer/dim_monitor.sh DP-2` (use the **full path**)
    Shortcut: press the key combination you want, e.g. `Super+F1`.
 4. Repeat for each monitor. An `off-all` shortcut is also worth adding (see below).
 
@@ -69,12 +69,12 @@ This adds one custom shortcut. Change `NAME`, `CMD` and `KEY` as needed:
 
 ```bash
 NAME="Dim DP-2"
-CMD="$HOME/monitor-dimmer/dim_monitor.sh DP-2"
+CMD="$HOME/monitor_dimmer/dim_monitor.sh DP-2"
 KEY="<Super>F1"
 
 BASE=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings
 SCHEMA=org.gnome.settings-daemon.plugins.media-keys
-ID="monitor-dimmer-$(echo "$NAME" | tr -c 'a-zA-Z0-9\n' '-')"
+ID="monitor_dimmer-$(echo "$NAME" | tr -c 'a-zA-Z0-9\n' '-')"
 P="$BASE/$ID/"
 
 CUR=$(gsettings get $SCHEMA custom-keybindings)
@@ -106,7 +106,7 @@ If you dim every screen and lose track of your shortcuts:
 
 - press your `off-all` shortcut, or
 - switch to a text console (`Ctrl+Alt+F3`), log in and run
-  `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus gnome-extensions disable monitor-dimmer@exp2Tapavicki`,
+  `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus gnome-extensions disable monitor_dimmer@exp2Tapavicki`,
   then go back with `Ctrl+Alt+F2` (or whichever console your session is on).
 
 Disabling the extension, logging out or locking/reloading the shell always removes every overlay.
@@ -131,8 +131,8 @@ gdbus call --session --dest org.gnome.Shell \
 ## Uninstall
 
 ```bash
-gnome-extensions disable monitor-dimmer@exp2Tapavicki
-rm -rf ~/.local/share/gnome-shell/extensions/monitor-dimmer@exp2Tapavicki
+gnome-extensions disable monitor_dimmer@exp2Tapavicki
+rm -rf ~/.local/share/gnome-shell/extensions/monitor_dimmer@exp2Tapavicki
 ```
 
 ## License
